@@ -1,0 +1,354 @@
+:root {
+  --light-purple: #c9acf2;
+  --dark-purple: #342142;
+  --purple: #8b65bf;
+
+  --sans: "Inter", sans-serif;
+  --serif: "Nuosu SIL", serif;
+}
+
+.header {
+  display: flex;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  padding: 1em;
+  backdrop-filter: blur(0.5em);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.btn-header {
+  padding: 0.65em clamp(0.6em, 3vw, 1.6em);
+  border: none;
+  background: transparent;
+  font: 600 0.8rem/1 var(--sans);
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.btn-header:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.gradient-text {
+  background-image: var(--grad);
+  background-size: 200% 100%;
+  background-position: 0% 0;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  transition: background-position 0.4s ease;
+}
+
+.gradient-text:hover {
+  background-position: 100% 0;
+}
+
+.nav-purple-title {
+  --grad: linear-gradient(
+    to right,
+    var(--purple),
+    #f3f3f3,
+    var(--light-purple)
+  );
+  font-weight: 800;
+}
+
+.nav-golden-title {
+  --grad: linear-gradient(to right, #fcff9e, #c67700);
+  font-weight: 800;
+}
+
+.welcome {
+  background-image: url("/src/assets/woman_flower.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  min-height: 100svh;
+  padding-left: clamp(1.25rem, 5vw, 5rem);
+  padding-right: clamp(1.25rem, 5vw, 5rem);
+  text-align: left;
+  align-content: center;
+}
+
+/* utilitário: empilha todos os filhos na mesma célula do grid */
+.stack {
+  display: grid;
+  justify-items: start;
+  align-items: center;
+}
+
+.stack > * {
+  grid-area: 1 / 1;
+}
+
+/* os dois precisam do MESMO tamanho pro encaixe da sobreposição não quebrar */
+.welcome-title,
+.welcome-subtitle {
+  font-size: clamp(3rem, 13vw, 6rem);
+  line-height: 1;
+}
+
+.welcome-title {
+  color: var(--purple);
+}
+
+.welcome-subtitle {
+  font-family: "Meow Script", sans-serif;
+  font-weight: 200;
+  color: var(--light-purple);
+  transform: translate(0.8em, 0.4em);
+}
+
+.why {
+  background-image: url("/src/assets/flor_bg.svg");
+  background-position: right;
+  background-repeat: no-repeat;
+  background-size: contain;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-content: center;
+  text-align: center;
+  gap: 2em;
+  margin: 3em 0;
+  padding: 0 clamp(1.25rem, 5vw, 3rem);
+}
+
+.why-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 8vw, 5rem);
+  line-height: 1.1;
+  color: var(--purple);
+}
+
+.why-subtitle {
+  font-weight: 800;
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+}
+
+.why-text {
+  width: min(100%, 55ch);
+  font-size: clamp(1rem, 2.2vw, 1.2em);
+}
+
+.btn-why {
+  display: inline-block;
+  border: none;
+  background-color: var(--dark-purple);
+  color: var(--purple);
+  border-radius: 0.5em;
+  padding: 0.3em 0.5em;
+  font-family: inherit;
+  font-size: clamp(1.1rem, 3.5vw, 2rem);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0.15em 0.2em 0.5em
+    color-mix(in srgb, var(--dark-purple) 35%, transparent);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.btn-why:hover {
+  transform: translateY(-2px);
+  box-shadow: 0.15em 0.35em 0.7em
+    color-mix(in srgb, var(--dark-purple) 45%, transparent);
+}
+
+.violence {
+  --veu: 90%;
+
+  background-color: var(--dark-purple);
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--dark-purple) var(--veu), transparent),
+      color-mix(in srgb, var(--dark-purple) var(--veu), transparent)
+    ),
+    url("/src/assets/violence_bg.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+
+  font-family: var(--serif);
+  padding: 3em clamp(1.25rem, 4vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1em;
+}
+
+.violence-title {
+  color: var(--light-purple);
+  font-size: clamp(2rem, 7vw, 4rem);
+  line-height: 1.1;
+  text-align: center;
+}
+
+.violence-list {
+  list-style: none;
+  padding: 3em;
+  width: min(100%, 70em);
+
+  display: flex;
+  flex-direction: column;
+  gap: 3.5em;
+}
+
+/* base comum aos dois lados */
+.violence-list-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+  max-width: 30em;
+}
+
+.violence-list-item-left {
+  text-align: left;
+  align-items: flex-start;
+  margin-right: auto;
+}
+
+.violence-list-item-right {
+  text-align: right;
+  align-items: flex-end;
+  margin-left: auto;
+}
+
+.violence-list-item-title {
+  color: var(--purple);
+  font-size: clamp(1.75rem, 5.5vw, 3rem);
+  line-height: 1.1;
+}
+
+.violence-list-item-text {
+  font-family: var(--sans);
+  color: var(--light-purple);
+  line-height: 1.6;
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.violence-list-item-bar {
+  width: min(100%, 10em);
+  height: 3px;
+  border-radius: 999px;
+  background-image: linear-gradient(
+    to right,
+    var(--purple),
+    var(--light-purple)
+  );
+}
+
+/* no mobile o ziguezague não cabe: tudo alinha à esquerda */
+@media (max-width: 48em) {
+  .violence-list {
+    padding: 1.5em;
+    gap: 2.5em;
+  }
+
+  .violence-list-item-right {
+    text-align: left;
+    align-items: flex-start;
+    margin-left: 0;
+  }
+}
+
+.about {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2em;
+  margin: 3em 0;
+  padding: 0 clamp(1.25rem, 5vw, 3rem);
+}
+
+.about::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: url("/src/assets/flor_bg.svg");
+  background-position: right; /* espelhado, aparece à esquerda */
+  background-repeat: no-repeat;
+  background-size: contain;
+  transform: scaleX(-1);
+}
+
+.about-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 8vw, 5rem);
+  line-height: 1.1;
+  color: var(--purple);
+}
+
+.about-text {
+  width: min(100%, 55ch);
+  font-size: clamp(1rem, 2.2vw, 1.2em);
+}
+
+.about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1em;
+}
+
+.footer {
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5em;
+  padding: 3em 1.5em;
+  text-align: center;
+}
+
+.footer-logo {
+  width: min(100%, 32em);
+  height: auto; /* preserva a proporção apesar do height no HTML */
+}
+
+.footer-copy {
+  font-family: var(--sans);
+  font-size: 1rem;
+  color: var(--purple);
+}
+
+/* No mobile a flor em "contain" ocupa a seção inteira e briga com o texto:
+   encolhe e joga pro canto. */
+@media (max-width: 48em) {
+  .why {
+    background-size: 55%;
+    background-position: bottom right;
+  }
+
+  .about::before {
+    background-size: 55%;
+    background-position: bottom left; /* espelhado: vira o canto direito */
+    opacity: 0.6;
+  }
+}

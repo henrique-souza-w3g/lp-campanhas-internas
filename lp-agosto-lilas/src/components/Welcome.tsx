@@ -1,10 +1,22 @@
+import { motion } from "motion/react";
+import { heroItem, heroSecao } from "../lib/animacoes";
+
 export default function Welcome() {
   return (
     <section className="welcome">
-      <div className="welcome-heading stack">
-        <h1 className="welcome-title">AGOSTO</h1>
-        <h2 className="welcome-subtitle">Lilás</h2>
-      </div>
+      <motion.div
+        className="welcome-heading stack"
+        variants={heroSecao}
+        initial="escondido"
+        animate="visivel"
+      >
+        <motion.h1 className="welcome-title" variants={heroItem}>
+          AGOSTO
+        </motion.h1>
+        <motion.h2 className="welcome-subtitle" variants={heroItem}>
+          Lilás
+        </motion.h2>
+      </motion.div>
     </section>
   );
 }

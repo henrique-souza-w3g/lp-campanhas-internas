@@ -1,3 +1,4 @@
+import { MotionConfig } from "motion/react";
 import "./app.css";
 import About from "./components/About";
 import Footer from "./components/Footer";
@@ -6,8 +7,9 @@ import WeHelpYou from "./components/WeHelpYou";
 import Welcome from "./components/Welcome";
 
 export function App() {
+  // "user": quem pediu menos animação no sistema recebe só o fade, sem movimento
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <main className="container">
         <Welcome />
         <WeHelpYou />
@@ -15,6 +17,6 @@ export function App() {
         <About />
       </main>
       <Footer />
-    </>
+    </MotionConfig>
   );
 }

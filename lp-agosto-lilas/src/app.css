@@ -115,7 +115,9 @@
   font-family: "Meow Script", sans-serif;
   font-weight: 200;
   color: var(--light-purple);
-  transform: translate(0.8em, 0.4em);
+  /* propriedade `translate` em vez de `transform`: o motion usa o transform
+     na entrada (useRevelar) e apagaria esse deslocamento */
+  translate: 0.8em 0.4em;
 }
 
 .why {
@@ -165,13 +167,12 @@
   cursor: pointer;
   box-shadow: 0.15em 0.2em 0.5em
     color-mix(in srgb, var(--dark-purple) 35%, transparent);
-  transition:
-    transform 0.15s ease,
-    box-shadow 0.15s ease;
+  /* sem `transform` aqui: quem cuida dele é o whileHover do motion, e uma
+     transition do CSS brigaria com os frames dele */
+  transition: box-shadow 0.15s ease;
 }
 
 .btn-why:hover {
-  transform: translateY(-2px);
   box-shadow: 0.15em 0.35em 0.7em
     color-mix(in srgb, var(--dark-purple) 45%, transparent);
 }
